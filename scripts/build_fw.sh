@@ -122,6 +122,15 @@ make -j5
 mv ~/MMDVM_HS/bin/mmdvm_f1.bin ~/MMDVM_HS/bin/nano_hotspot_fw.bin
 make clean
 
+# Building Nano hotSPOT duplex
+echo "*********************************************************"
+echo "********* Building Nano hotSPOT duplex firmware *********"
+echo "*********************************************************"
+cp ~/MMDVM_HS/configs/Nano_hotSPOT_duplex.h ~/MMDVM_HS/Config.h
+make -j5
+mv ~/MMDVM_HS/bin/mmdvm_f1.bin ~/MMDVM_HS/bin/nano_hotspot_duplex_fw.bin
+make clean
+
 # Building NanoDV NPi
 echo "************************************************"
 echo "********* Building NanoDV NPi firmware *********"
