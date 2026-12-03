@@ -25,8 +25,8 @@
 
 #define VER_MAJOR       "1"
 #define VER_MINOR       "6"
-#define VER_REV         "3"
-#define VERSION_DATE    "20261125"
+#define VER_REV         "4"
+#define VERSION_DATE    "20261202"
 
 #if defined(ZUMSPOT_ADF7021)
 #define BOARD_INFO      "ZUMspot"
@@ -76,7 +76,13 @@
 // What this build can do beyond upstream MMDVM_HS, for the host to read:
 // "Lights" = it takes MMDVM_SET_LIGHTS (how the lights work, at any time).
 // "ModeOffsets" = it takes MMDVM_SET_OFFSETS (an RX and TX offset per mode).
+// "SerialSpeed" = it takes MMDVM_SERIAL_SPEED (the display port's speed),
+// in builds with a display port.
+#if defined(SERIAL_REPEATER) || defined(SERIAL_REPEATER_USART1)
+#define FEATURES        " Lights ModeOffsets SerialSpeed"
+#else
 #define FEATURES        " Lights ModeOffsets"
+#endif
 
 #define DESCRIPTION     BOARD_INFO "-" FW_VERSION " " TCXO_FREQ "MHz " RF_DUAL RF_CHIP " FW by CA6JAU" FEATURES
 
